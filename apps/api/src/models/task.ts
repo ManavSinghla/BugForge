@@ -14,5 +14,6 @@ const taskSchema = new Schema(
   { timestamps: true },
 );
 taskSchema.index({ project: 1, status: 1, updatedAt: -1 });
+taskSchema.index({ assignee: 1, status: 1 });
 export type Task = InferSchemaType<typeof taskSchema>;
 export const TaskModel = model('Task', taskSchema);
