@@ -11,10 +11,15 @@ export const dashboard = async (req: Request, res: Response) => {
   })
     .sort({ updatedAt: -1 })
     .limit(6);
-  const projectIds = projects.map((project) => project.id);
-  const completedByProject = await Promise.all(
-    projects.map((project) => TaskModel.countDocuments({ project: project.id, status: 'done' })),
+  const completedCounts = await TaskModel.aggregate([
+    { $match: { project: { $in: projects.map((p) => p._id) }, status: 'done' } },
+    { $group: { _id: '$project', count: { $sum: 1 } } },
+  ]);
+  const completedMap = new Map<string, number>(
+    completedCounts.map((c) => [String(c._id), Number(c.count)]),
   );
+  const completedByProject = projects.map((p) => completedMap.get(String(p._id)) ?? 0);
+  const projectIds = projects.map((p) => p._id);
   const [assignedTasks, activity] = await Promise.all([
     TaskModel.find({ assignee: userId, status: { $ne: 'done' } })
       .populate('project', 'name key')
