@@ -2,7 +2,8 @@ import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { respond } from '../utils/api.js';
 export const notFound: RequestHandler = (_req, res) => respond(res, 404, 'Resource not found');
-export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
   if (error instanceof ZodError) return respond(res, 422, 'Validation failed', error.flatten());
   if ((error as { name?: string }).name === 'CastError')
     return respond(res, 400, 'Invalid ID format');
