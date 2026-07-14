@@ -18,7 +18,7 @@
 
 - Did you use AI during this assignment?
 
-  - [x] Yes
+  - [✔] Yes
   - [ ] No
 
 If yes, list all tools used.
@@ -87,7 +87,7 @@ Did you provide any of the following to an AI tool?
 - Customer data
 - Hidden assessment materials
 
-[x] No
+[✔] No
 
 [ ] Yes (Explain)
 
@@ -97,7 +97,7 @@ Did you provide any of the following to an AI tool?
 
 - [ ] 0%
 - [ ] 1–25%
-- [x] 26–50%
+- [✔] 26–50%
 - [ ] 51–75%
 - [ ] 76–100%
 
