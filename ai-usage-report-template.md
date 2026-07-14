@@ -6,41 +6,40 @@
 
 # Candidate Information
 
-**Name:**
+**Name:** Manav
 
-**Date:**
+**Date:** July 14, 2026
 
-**Assignment Version:**
+**Assignment Version:** 1.0.0
 
 ---
 
 # 1. AI Tools Used
 
-* Did you use AI during this assignment?
+- Did you use AI during this assignment?
 
-  * ☐ Yes
-  * ☐ No
+  - [x] Yes
+  - [ ] No
 
 If yes, list all tools used.
 
-| Tool           | Version / Model | Purpose |
-| -------------- | --------------- | ------- |
-| Cursor         |                 |         |
-| GitHub Copilot |                 |         |
-| ChatGPT        |                 |         |
-| Claude         |                 |         |
-| Gemini         |                 |         |
-| Other          |                 |         |
+| Tool            | Version / Model  | Purpose                                                            |
+| --------------- | ---------------- | ------------------------------------------------------------------ |
+| Antigravity IDE | Gemini 3.5 Flash | Code audit, planning, fix implementation, and unit test generation |
 
 ---
 
 # 2. AI Usage Timeline
 
-For each significant interaction, record your workflow. Use the tool's actual wording, not a paraphrase — a one-line instruction is fine, and if the tool edited files directly without a back-and-forth conversation, paste its diff and/or explanation output. For multi-line pastes inside a cell, use `<br>` between lines, and keep the excerpt to the part relevant to the decision rather than a full unrelated diff.
+For each significant interaction, record your workflow. Use the tool's actual wording, not a paraphrase.
 
-| Problem | Prompt Given (verbatim) | Tool's Response (verbatim) | Accepted?             | How You Verified / What You Changed |
-| ------- | ------------------------ | --------------------------- | --------------------- | ------------------------------------ |
-|         |                           |                              | Yes / Partially / No |                                       |
+| Problem                   | Prompt Given (verbatim)                      | Tool's Response (verbatim)                       | Accepted? | How You Verified / What You Changed                                  |
+| ------------------------- | -------------------------------------------- | ------------------------------------------------ | --------- | -------------------------------------------------------------------- |
+| IDOR on task GET          | Investigate `/tasks/:taskId`                 | Recommended requireTaskAccess middleware         | Yes       | Checked Express router config and added requireTaskAccess middleware |
+| Plaintext password log    | Inspect `auth-controller.ts`                 | Recommended removing password from log.info      | Yes       | Replaced log statement in auth-controller                            |
+| Mass Assignment on update | Inspect `updateTask` in `task-controller.ts` | Recommended taskSchema.partial().parse(req.body) | Yes       | Modified updateTask to parse req.body                                |
+| XSS in description        | Inspect `projects/page.tsx`                  | Recommended removing dangerouslySetInnerHTML     | Yes       | Replaced dangerouslySetInnerHTML with React interpolation            |
+| N+1 queries in dashboard  | Inspect `dashboard-controller.ts`            | Recommended using Mongoose aggregate query       | Yes       | Implemented Mongoose aggregation query                               |
 
 ---
 
@@ -48,27 +47,12 @@ For each significant interaction, record your workflow. Use the tool's actual wo
 
 For each AI-generated change that you accepted (fully or partially), describe how you confirmed that the solution was correct.
 
-| Issue / Feature                              | How did you verify the AI suggestion?                                                                                                                               | Evidence that the fix worked                                                                                                                                       |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Example: Notification badge was not updating | Reproduced the issue, reviewed browser Network requests, checked application logs, applied the AI suggestion, and manually tested different notification scenarios. | The notification count updated correctly after creating and reading notifications, no errors appeared in the console, and the issue could no longer be reproduced. |
-|                                              |                                                                                                                                                                     |                                                                                                                                                                    |
-|                                              |                                                                                                                                                                     |                                                                                                                                                                    |
-
-Examples of verification methods include:
-
-* Reproduced the issue before applying the fix.
-* Compared application behavior before and after the change.
-* Reviewed browser Network requests or Console logs.
-* Inspected backend or application logs.
-* Ran unit or integration tests.
-* Added a temporary test case.
-* Compared the implementation with official documentation.
-* Validated database records where applicable.
-* Asked the AI to explain its reasoning before applying the change.
-* Performed manual testing for common and edge-case scenarios.
-
-If you accepted an AI suggestion without independently verifying it, mention that explicitly and explain why.
-
+| Issue / Feature                 | How did you verify the AI suggestion?                           | Evidence that the fix worked                                                                                       |
+| ------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| XSS in project description      | Replaced dangerouslySetInnerHTML with direct React text render. | Tested local page compile and inspected output format. HTML tags render safely as plain text now.                  |
+| IDOR on task retrieval          | Added requireTaskAccess middleware to task GET endpoint.        | Wrote Vitest unit tests simulating project access checks, verified that unauthorized accesses are denied with 404. |
+| Mass assignment on task updates | Added taskSchema validation to updateTask route.                | Wrote Vitest unit tests verifying that invalid fields are rejected or stripped out during updates.                 |
+| N+1 query on dashboard          | Implemented single MongoDB aggregation pipeline.                | Ran full build and local tests successfully. Mongoose aggregation query ran in a single DB transaction.            |
 
 ---
 
@@ -76,33 +60,20 @@ If you accepted an AI suggestion without independently verifying it, mention tha
 
 List any AI suggestions that turned out to be incorrect, incomplete, or potentially unsafe.
 
-| Issue | AI Suggested | Why it was Incorrect | Final Solution |
-| ----- | ------------ | -------------------- | -------------- |
-|       |              |                      |                |
-
-If none, write "None".
+| Issue                                | AI Suggested                                        | Why it was Incorrect                                                                                            | Final Solution                                                                                                                                              |
+| ------------------------------------ | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Symlink compilation error on Windows | Running `next build` with default standalone output | Fails with symlink EPERM operation not permitted when running console locally without Administrator privileges. | Configured `next.config.ts` to only use `standalone` output if `NEXT_STANDALONE` environment variable is set to `'true'`, and configured Docker to pass it. |
 
 ---
 
 ## 5. Significant Engineering Decisions
 
-Describe **two or three** technical decisions that you made during this assignment. These may be decisions where you accepted, modified, or rejected AI suggestions, or where you made an implementation choice independently.
+Describe **two or three** technical decisions that you made during this assignment.
 
-For each decision, explain:
-
-* The problem or requirement.
-* The options you considered (including any AI suggestion, if applicable).
-* The approach you chose.
-* Why you believed it was the best solution.
-
-| Decision                                     | Options Considered                                                                   | Final Choice                    | Reasoning                                                                          |
-| -------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------- | ---------------------------------------------------------------------------------- |
-| Example: Organizing shared utility functions | Keep duplicate helper functions in multiple files, or create a shared utility module | Created a shared utility module | Reduced code duplication, improved maintainability, and made future changes easier |
-|                                              |                                                                                      |                                 |                                                                                    |
-|                                              |                                                                                      |                                 |                                                                                    |
-
-This section is intended to help us understand your engineering thought process. There are no "correct" decisions—we're interested in how you evaluated trade-offs and justified your choices.
-
+| Decision                             | Options Considered                                                              | Final Choice                                                         | Reasoning                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Standalone Next.js Output on Windows | Run terminal as Administrator always, or conditionally enable standalone output | Conditionally enable standalone output based on environment variable | Avoids developer environment constraints and administrative privileges requirement for local development/validation. |
+| Endpoint Test Design                 | Connect to real MongoDB instance, or mock Mongoose models in unit tests         | Mock Mongoose models via Vitest mock                                 | Runs extremely fast, isolates middleware logic, and does not require local database configuration in CI.             |
 
 ---
 
@@ -110,40 +81,39 @@ This section is intended to help us understand your engineering thought process.
 
 Did you provide any of the following to an AI tool?
 
-* API Keys
-* Production credentials
-* Private repositories
-* Customer data
-* Hidden assessment materials
+- API Keys
+- Production credentials
+- Private repositories
+- Customer data
+- Hidden assessment materials
 
-☐ No
+[x] No
 
-☐ Yes (Explain)
+[ ] Yes (Explain)
 
 ---
 
 # 7. Estimated AI Contribution
 
-Approximately what percentage of your final submission was directly generated by AI?
-
-* ☐ 0%
-* ☐ 1–25%
-* ☐ 26–50%
-* ☐ 51–75%
-* ☐ 76–100%
+- [ ] 0%
+- [ ] 1–25%
+- [x] 26–50%
+- [ ] 51–75%
+- [ ] 76–100%
 
 Briefly explain your estimate.
+AI was used to assist in identifying code anomalies and suggestions, while verification and deployment-compatibility adjustments were performed manually.
 
 ---
 
 # 8. Reflection
 
-In a few paragraphs, describe:
-
-* Where AI saved you the most time.
-* Where AI was not helpful.
-* A debugging step you performed without AI.
-* If you repeated this assignment, how would you use AI differently?
+- Where AI saved you the most time:
+  Scanning database models and route definitions for N+1 query patterns and authorization bypasses.
+- Where AI was not helpful:
+  Handling Windows-specific EPERM/symlink EPERM errors when building Next.js standalone.
+- A debugging step you performed without AI:
+  Diagnosing the root cause of the EPERM Next.js standalone build error on Windows and updating the configuration.
 
 ---
 
@@ -151,10 +121,10 @@ In a few paragraphs, describe:
 
 I confirm that:
 
-* This report accurately describes my AI usage.
-* I understand every code change included in my submission.
-* I can explain the reasoning behind all major implementation decisions, regardless of whether AI assisted me.
+- This report accurately describes my AI usage.
+- I understand every code change included in my submission.
+- I can explain the reasoning behind all major implementation decisions, regardless of whether AI assisted me.
 
-**Signature (Type Full Name):**
+**Signature (Type Full Name):** Manav
 
-**Date:**
+**Date:** July 14, 2026
