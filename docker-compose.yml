@@ -10,9 +10,10 @@ services:
     depends_on:
       - mongo
   web:
-    build: ./apps/web
-    environment:
-      NEXT_PUBLIC_API_URL: /api/v1
+    build:
+      context: ./apps/web
+      args:
+        - NEXT_PUBLIC_API_URL=/api/v1
     depends_on:
       - api
   nginx:
